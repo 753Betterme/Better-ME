@@ -1,1197 +1,607 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BETTERME 💜</title>
+<title>betterme. 💜</title>
 
 <style>
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+:root{
+ --purple:#79549b;
+ --lavender:#cbb5e5;
+ --pink:#f0d5e5;
+ --ink:#39294b;
+ --muted:#887792;
+ --white:#fffaff;
 }
-
-:root {
-  --purple: #9B72CF;
-  --deep-purple: #7045A0;
-  --pink: #F5B8D5;
-  --lavender: #E9D9FF;
-  --background: #FBF6FF;
-  --card: #FFFFFF;
-  --text: #49365D;
+body{
+ margin:0;
+ font-family:'Segoe UI',sans-serif;
+ color:var(--ink);
+ background:linear-gradient(145deg,#f8edfa,#eee4f7,#fff0f5);
+ min-height:100vh;
 }
-
-body {
-  margin: 0;
-  padding: 18px;
-  font-family: "Arial", sans-serif;
-  background:
-    radial-gradient(circle at 10% 10%, #FCE1F0 0, transparent 30%),
-    radial-gradient(circle at 90% 80%, #E9D9FF 0, transparent 30%),
-    var(--background);
-  color: var(--text);
-  transition: .3s;
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.app{
+ max-width:480px;
+ min-height:100vh;
+ margin:auto;
+ background:rgba(255,250,255,.48);
+ position:relative;
+ padding-bottom:95px;
+ overflow:hidden;
 }
-
-body.dark {
-  --background: #211B2C;
-  --card: #352941;
-  --text: #F8EDFF;
-  background: #211B2C;
-  color: var(--text);
+header{
+ padding:24px 23px 12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-
-header {
-  text-align: center;
-  padding: 30px 15px 20px;
+.logo{
+ font-family:Georgia,serif;
+ font-size:30px;
+ font-weight:bold;
+ letter-spacing:-1.5px;
+ color:var(--purple);
 }
-
-header h1 {
-  font-size: 43px;
-  margin: 0;
-  color: var(--deep-purple);
-  letter-spacing: 2px;
+.logo span{color:#d78dbb}
+.profile{
+ width:43px;height:43px;border-radius:50%;
+ background:linear-gradient(140deg,#eac9e8,#c4a6df);
+ display:grid;place-items:center;font-size:20px;
 }
-
-body.dark header h1 {
-  color: #E4C7FF;
+.page{display:none;padding:15px 22px 30px}
+.page.active{display:block;animation:fade .3s ease}
+h1,h2,h3,p{margin-top:0}
+h1{
+ font-family:Georgia,serif;
+ font-size:31px;
+ letter-spacing:-.7px;
 }
-
-header p {
-  margin: 8px;
+h2{font-size:19px}
+h3{font-size:16px}
+p{line-height:1.55}
+.sub{color:var(--muted);font-size:14px}
+.card{
+ background:rgba(255,255,255,.72);
+ border:1px solid white;
+ border-radius:23px;
+ padding:20px;
+ margin:15px 0;
+ box-shadow:0 7px 25px rgba(91,59,115,.08);
 }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  max-width: 1100px;
-  margin: 20px auto 30px;
-  padding: 15px;
-  background: #FFFFFFB8;
-  border: 2px solid #FFFFFF;
-  border-radius: 30px;
-  box-shadow: 0 8px 25px #8D65B51A;
+.hero{
+ background:linear-gradient(135deg,#e4d1f4,#f5ddeb);
+ padding:25px;
+ border-radius:26px;
+ position:relative;
+ overflow:hidden;
 }
-
-body.dark nav {
-  background: #352941;
-  border-color: #59466A;
+.hero h1{color:#553b70}
+.hero p{color:#765c86}
+.hero:after{
+ content:"✧";
+ position:absolute;
+ right:22px;top:15px;
+ font-size:55px;color:white;
 }
-
-button {
-  background: linear-gradient(135deg, #B58AE4, #9569CC);
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 12px 19px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: bold;
-  box-shadow: 0 5px 12px #9B72CF30;
-  transition: .25s;
+.pill{
+ display:inline-block;
+ padding:7px 13px;
+ border-radius:30px;
+ background:#f1e4f4;
+ color:#765194;
+ font-size:12px;
 }
-
-button:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 8px 18px #9B72CF40;
+.primary{
+ width:100%;
+ background:linear-gradient(120deg,#9973b6,#765194);
+ color:white;
+ padding:14px;
+ border-radius:16px;
+ font-weight:600;
+ box-shadow:0 5px 13px #9472ad35;
 }
-
-button:active {
-  transform: scale(.96);
+.secondary{
+ background:#f0e5f4;
+ color:#694b82;
+ padding:11px 15px;
+ border-radius:13px;
 }
-
-.secondary {
-  background: #F6DDED;
-  color: #704568;
-  box-shadow: none;
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
 }
-
-body.dark .secondary {
-  background: #604B70;
-  color: white;
+.tile{
+ background:linear-gradient(145deg,#f4e8fa,#fff4f8);
+ border:1px solid white;
+ border-radius:21px;
+ padding:17px 13px;
+ min-height:125px;
 }
-
-main {
-  max-width: 950px;
-  margin: auto;
+.tile .emoji{font-size:26px}
+.tile h3{margin:10px 0 4px}
+.tile p{font-size:12px;color:var(--muted);margin:0}
+.row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
 }
-
-.page {
-  display: none;
-  animation: appear .35s ease;
+input,textarea{
+ width:100%;
+ padding:14px;
+ margin:7px 0 13px;
+ border:1px solid #e5d5ec;
+ border-radius:14px;
+ background:#fffaff;
+ color:var(--ink);
+ outline:none;
 }
-
-.page.active {
-  display: block;
+textarea{min-height:100px;resize:vertical}
+.list-item{
+ background:#fff;
+ padding:15px;
+ border-radius:16px;
+ margin:10px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ box-shadow:0 3px 12px #77528b10;
 }
-
-.card {
-  background: var(--card);
-  border: 2px solid #FFFFFF;
-  border-radius: 28px;
-  padding: 25px;
-  margin: 18px 0;
-  box-shadow: 0 9px 25px #8155B51A;
-  transition: .25s;
+.list-item button{
+ background:#eee1f4;color:#684b82;
+ padding:8px 11px;border-radius:10px;
 }
-
-.card:hover {
-  transform: translateY(-2px);
+.bottom{
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:min(480px,100%);
+ background:rgba(255,250,255,.94);
+ backdrop-filter:blur(18px);
+ border-top:1px solid white;
+ display:flex;
+ justify-content:space-around;
+ padding:12px 5px 20px;
+ z-index:5;
 }
-
-body.dark .card {
-  background: var(--card);
-  border-color: #59466A;
+.bottom button{
+ background:none;
+ color:#9886a2;
+ font-size:11px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
 }
-
-h2 {
-  font-size: 25px;
+.bottom button span{font-size:21px}
+.bottom button.active{color:#79549b;font-weight:bold}
+.progress{
+ height:9px;background:#eee1f1;
+ border-radius:20px;overflow:hidden;
 }
-
-h3 {
-  color: var(--purple);
+.progress span{
+ display:block;height:100%;width:0;
+ background:linear-gradient(90deg,#c59cdd,#e4a9cb);
+ border-radius:20px;
 }
-
-body.dark h3 {
-  color: #D9B8FF;
+.chat{
+ background:#f0e4f6;
+ border-radius:17px;
+ padding:15px;
+ margin:10px 0;
 }
-
-input,
-textarea,
-select {
-  width: 100%;
-  max-width: 100%;
-  padding: 14px 17px;
-  margin: 9px 0;
-  border: 2px solid #E9D9F8;
-  border-radius: 20px;
-  background: #FCF9FF;
-  color: #49365D;
-  font: inherit;
-  outline: none;
-  transition: .2s;
+.small{font-size:12px;color:var(--muted)}
+@keyframes fade{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: #B58AE4;
-  box-shadow: 0 0 0 4px #E9D9FF80;
+@media(min-width:600px){
+ body{padding:20px 0}
+ .app{border-radius:28px;box-shadow:0 10px 50px #6b49851a}
+ .bottom{bottom:20px;border-radius:0 0 28px 28px}
 }
-
-body.dark input,
-body.dark textarea,
-body.dark select {
-  background: #493B55;
-  color: white;
-  border-color: #705B83;
-}
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.item {
-  background: #F8F1FF;
-  color: #49365D;
-  padding: 16px;
-  border-radius: 22px;
-  margin: 12px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  border: 1px solid #EADCF8;
-}
-
-body.dark .item {
-  background: #493B55;
-  color: white;
-  border-color: #705B83;
-}
-
-.item button {
-  padding: 9px 13px;
-}
-
-.small {
-  font-size: 13px;
-  opacity: .75;
-}
-
-.progress {
-  background: #EADCF8;
-  height: 15px;
-  border-radius: 30px;
-  overflow: hidden;
-}
-
-.progress span {
-  display: block;
-  background: linear-gradient(90deg, #F5B8D5, #A77AD6);
-  height: 100%;
-  width: 0;
-  border-radius: 30px;
-  transition: .4s;
-}
-
-.stat {
-  font-size: 30px;
-  font-weight: bold;
-  color: var(--purple);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 15px;
-}
-
-.grid .card {
-  margin: 0;
-  background: linear-gradient(145deg, #FFF7FC, #F1E8FF);
-}
-
-body.dark .grid .card {
-  background: #493B55;
-}
-
-footer {
-  text-align: center;
-  padding: 35px;
-  opacity: .75;
-}
-
-#toast {
-  display: none;
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: #8055B5;
-  color: white;
-  padding: 17px 22px;
-  border-radius: 25px;
-  max-width: 300px;
-  z-index: 10;
-  box-shadow: 0 8px 25px #0002;
-}
-
-#tour {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #21152DCC;
-  z-index: 20;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-#tourBox {
-  background: #FFF7FF;
-  color: #49365D;
-  padding: 30px;
-  border-radius: 32px;
-  max-width: 430px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 15px 40px #0003;
-}
-
-.check {
-  display: block;
-  padding: 12px;
-  border-radius: 15px;
-}
-
-.check input {
-  width: auto;
-}
-
-.feedback-entry {
-  background: #F8F1FF;
-  color: #49365D;
-  padding: 18px;
-  border-radius: 22px;
-  margin: 12px 0;
-}
-
-body.dark .feedback-entry {
-  background: #493B55;
-  color: white;
-}
-
-.feedback-entry p {
-  overflow-wrap: anywhere;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media(max-width:500px) {
-  body {
-    padding: 9px;
-  }
-
-  header h1 {
-    font-size: 34px;
-  }
-
-  nav {
-    border-radius: 24px;
-    padding: 12px;
-  }
-
-  nav button {
-    font-size: 12px;
-    padding: 10px 13px;
-  }
-
-  .card {
-    padding: 19px;
-    border-radius: 24px;
-  }
-}
-
 </style>
 </head>
 
 <body>
 <div class="app">
 
-<header class="topbar">
- <div class="brand">BETTERME 💜</div>
- <div class="top-actions">
-  <button class="icon-btn" onclick="showPage('reminders')">🔔</button>
-  <button class="icon-btn" onclick="showPage('settings')">⚙️</button>
- </div>
+<header>
+ <div class="logo">betterme<span>.</span></div>
+ <div class="profile">♡</div>
 </header>
 
-<!-- HOME -->
+<!-- SCREEN 1 HOME -->
 <section id="home" class="page active">
- <div class="welcome">
-  <p class="tag">YOUR PERSONAL GROWTH SPACE</p>
-  <h1>Hey there! 👋</h1>
-  <p>Ready to become a better you?</p>
-  <p>Small steps. Big changes. 🌱</p>
-  <div class="welcome-icon">💜</div>
+ <div class="hero">
+  <span class="pill">YOUR PERSONAL GROWTH SPACE</span>
+  <h1>Become better.<br>Become you.</h1>
+  <p>A little progress. Every single day. ♡</p>
+  <button class="primary" onclick="go('growth')">Explore your growth →</button>
  </div>
 
- <div class="section-heading"><h2>Your growth at a glance</h2></div>
+ <div class="row" style="margin-top:25px">
+  <div><h2>Good morning! ♡</h2><p class="sub">You're doing great. Keep going.</p></div>
+  <span style="font-size:27px">✧</span>
+ </div>
+
+ <div class="card">
+  <div class="row"><h3>Today's challenge</h3><span>⭐</span></div>
+  <h2 id="homeChallenge">Be kind to yourself.</h2>
+  <p class="sub">Small steps create meaningful change.</p>
+  <button class="secondary" onclick="completeChallenge()">I've completed it ✓</button>
+ </div>
+
+ <h2>Your Growth Hub ♡</h2>
  <div class="grid">
-  <div class="stat-card">
-   <span class="stat-icon">🎯</span>
-   <div class="stat" id="homeGoals">0</div>
-   <p>My goals</p>
+  <div class="tile" onclick="go('growth')"><div class="emoji">🪷</div><h3>Mindset</h3><p>Think and grow</p></div>
+  <div class="tile" onclick="go('growth')"><div class="emoji">💬</div><h3>Communication</h3><p>Express yourself</p></div>
+  <div class="tile" onclick="go('growth')"><div class="emoji">🌿</div><h3>Strategy</h3><p>Make better choices</p></div>
+  <div class="tile" onclick="go('growth')"><div class="emoji">⏳</div><h3>Time management</h3><p>Own your time</p></div>
+ </div>
+
+ <div class="card" onclick="go('coach')">
+  <div class="row">
+   <div><h3>AI Personal Coach</h3><p class="sub">A little guidance whenever you need it.</p></div>
+   <span style="font-size:32px">✧</span>
   </div>
-  <div class="stat-card">
-   <span class="stat-icon">🔥</span>
-   <div class="stat" id="homeHabits">0</div>
-   <p>My habits</p>
-  </div>
-  <div class="stat-card">
-   <span class="stat-icon">📖</span>
-   <div class="stat" id="homeJournal">0</div>
-   <p>Journal entries</p>
-  </div>
-  <div class="stat-card">
-   <span class="stat-icon">🌟</span>
-   <div class="stat" id="homeFeedback">0</div>
-   <p>Feedback entries</p>
-  </div>
- </div>
-
- <div class="section-heading"><h2>Today's motivation ✨</h2></div>
- <div class="card">
-  <p id="motivation">Small steps create big changes.</p>
-  <button class="secondary" onclick="newMotivation()">New motivation ↻</button>
- </div>
-
- <div class="section-heading"><h2>Your daily challenge 🌷</h2></div>
- <div class="card">
-  <p id="homeChallenge">Write down one thing you want to improve.</p>
-  <button class="primary" onclick="completeDaily()">I did it!</button>
-  <p id="challengeStatus" class="small"></p>
- </div>
-
- <div class="section-heading"><h2>Explore BETTERME</h2></div>
- <div class="feature-grid">
-  <button class="feature" onclick="showPage('growth')">
-   <span class="feature-icon">🌱</span><strong>Start Growing</strong>
-   <small>Explore your potential</small>
-  </button>
-  <button class="feature" onclick="showPage('goals')">
-   <span class="feature-icon">🎯</span><strong>My Goals</strong>
-   <small>Plan your next steps</small>
-  </button>
-  <button class="feature" onclick="showPage('habits')">
-   <span class="feature-icon">🔥</span><strong>Habit Tracker</strong>
-   <small>Build helpful routines</small>
-  </button>
-  <button class="feature" onclick="showPage('coach')">
-   <span class="feature-icon">🤖</span><strong>BETTERME Coach</strong>
-   <small>Find a helpful suggestion</small>
-  </button>
- </div>
-
- <div class="card">
-  <h3>💜 Your little reminder</h3>
-  <p id="homeReminder">You can do one small thing today!</p>
-  <button class="secondary" onclick="showPage('reminders')">Manage reminders →</button>
- </div>
-
- <div class="card">
-  <h3>💬 Help us improve BETTERME!</h3>
-  <p>Share your ideas and suggestions.</p>
-  <button class="secondary" onclick="showPage('feedback')">Give feedback →</button>
  </div>
 </section>
 
-<!-- GROWTH -->
+<!-- SCREEN 2 GROWTH -->
 <section id="growth" class="page">
- <h1 class="page-title">Start Growing 🌱</h1>
- <p class="page-subtitle">Choose an area you'd like to develop.</p>
- <div class="feature-grid">
-  <div class="feature"><span class="feature-icon">💬</span><strong>Communication</strong><small>Practise listening and expressing your thoughts.</small></div>
-  <div class="feature"><span class="feature-icon">✨</span><strong>Confidence</strong><small>Try new things and celebrate your efforts.</small></div>
-  <div class="feature"><span class="feature-icon">⏰</span><strong>Time Management</strong><small>Plan your day and make time for breaks.</small></div>
-  <div class="feature"><span class="feature-icon">🧠</span><strong>Mindset</strong><small>Learn from mistakes and keep trying.</small></div>
-  <div class="feature"><span class="feature-icon">📚</span><strong>Learning</strong><small>Explore something new every day.</small></div>
-  <div class="feature"><span class="feature-icon">🤝</span><strong>Kindness</strong><small>Practise being thoughtful towards others.</small></div>
- </div>
+ <h1>Growth Areas</h1>
+ <p class="sub">Choose what you'd like to focus on.</p>
+ <div id="growthList"></div>
 </section>
 
-<!-- GOALS -->
-<section id="goals" class="page">
- <h1 class="page-title">My Goals 🎯</h1>
- <p class="page-subtitle">Turn your ideas into small steps.</p>
+<!-- SCREEN 3 LESSONS -->
+<section id="lessons" class="page">
+ <h1>Lessons</h1>
+ <p class="sub">Learn something new, at your own pace.</p>
  <div class="card">
-  <input id="goalInput" placeholder="Write a goal...">
-  <button class="primary" onclick="addGoal()">+ Add Goal</button>
-  <div id="goalList"></div>
+  <span class="pill">MINDSET · 5 MIN</span>
+  <h2>The Power of Self-Belief</h2>
+  <p class="sub">Discover how small changes in perspective can help you grow.</p>
+  <button class="primary" onclick="lesson('Self-belief grows when you practise, learn from mistakes and recognise your efforts. Start with one thing you would like to learn.')">Read lesson →</button>
  </div>
-</section>
-
-<!-- HABITS -->
-<section id="habits" class="page">
- <h1 class="page-title">Habit Tracker 🔥</h1>
- <p class="page-subtitle">Little actions can become helpful routines.</p>
  <div class="card">
-  <input id="habitInput" placeholder="What habit do you want to build?">
-  <button class="primary" onclick="addHabit()">+ Add Habit</button>
-  <p class="small">Tick a habit when you've completed it today.</p>
-  <div id="habitList"></div>
+  <span class="pill">PRODUCTIVITY · 6 MIN</span>
+  <h2>How to Manage Your Time</h2>
+  <p class="sub">Build a thoughtful routine that works for you.</p>
+  <button class="primary" onclick="lesson('Try writing down your priorities, breaking tasks into smaller steps and leaving time for rest.')">Read lesson →</button>
  </div>
+ <div id="lessonText" class="card" style="display:none"></div>
 </section>
 
-<!-- CHALLENGE -->
-<section id="challenge" class="page">
- <h1 class="page-title">Daily Challenge 🌟</h1>
+<!-- SCREEN 4 CHALLENGES -->
+<section id="challenges" class="page">
+ <h1>Daily Challenges</h1>
+ <p class="sub">Small steps. Big changes. ♡</p>
  <div class="card">
-  <p id="dailyChallenge">Write down one thing you are grateful for.</p>
-  <button class="primary" onclick="completeDaily()">Complete Challenge</button>
-  <button class="secondary" onclick="nextChallenge()">New Challenge</button>
-  <p id="challengeMessage"></p>
+  <span class="pill">TODAY'S CHALLENGE</span>
+  <div style="font-size:34px;margin:15px 0">✧</div>
+  <h2 id="challengeText">Try something outside your comfort zone.</h2>
+  <p class="sub">Choose one small, manageable action to try today.</p>
+  <button class="primary" onclick="completeChallenge()">I've completed it! ✓</button>
+  <button class="secondary" style="margin-top:10px" onclick="newChallenge()">New challenge</button>
+  <p id="challengeMessage" class="sub"></p>
  </div>
+ <h2>Past Challenges</h2>
+ <div id="pastChallenges" class="small">Your completed challenges will appear here.</div>
 </section>
 
-<!-- JOURNAL -->
-<section id="journal" class="page">
- <h1 class="page-title">Mood & Journal 📖</h1>
- <p class="page-subtitle">A private space for your thoughts on this device.</p>
- <div class="card">
-  <label>How are you feeling?</label>
-  <select id="mood">
-   <option>😊 Happy</option><option>😌 Calm</option>
-   <option>😐 Okay</option><option>😔 Sad</option>
-   <option>😟 Worried</option><option>😴 Tired</option>
-  </select>
-  <textarea id="journalInput" placeholder="Write about your day..."></textarea>
-  <button class="primary" onclick="saveJournal()">Save Entry</button>
-  <div id="journalList"></div>
- </div>
- <p class="small">Journal entries are stored locally in this browser. Avoid entering highly personal information.</p>
-</section>
-
-<!-- PROGRESS -->
-<section id="progress" class="page">
- <h1 class="page-title">My Progress 📈</h1>
- <div class="card">
-  <div class="grid">
-   <div><p class="small">Goals created</p><div class="stat" id="progressGoals">0</div></div>
-   <div><p class="small">Habits created</p><div class="stat" id="progressHabits">0</div></div>
-   <div><p class="small">Habits completed today</p><div class="stat" id="progressDone">0</div></div>
-   <div><p class="small">Journal entries</p><div class="stat" id="progressJournal">0</div></div>
-  </div>
-  <h3>Today's habit progress</h3>
-  <div class="progress"><span id="progressBar"></span></div>
-  <p id="progressText" class="small"></p>
- </div>
-</section>
-
-<!-- COACH -->
-<section id="coach" class="page">
- <h1 class="page-title">BETTERME Coach 🤖</h1>
- <p class="page-subtitle">A little guidance for your next step.</p>
- <div class="card">
-  <label>Choose a topic</label>
-  <select id="coachTopic">
-   <option value="confidence">Confidence</option>
-   <option value="time">Time management</option>
-   <option value="goals">Goals</option>
-   <option value="motivation">Motivation</option>
-   <option value="stress">Feeling overwhelmed</option>
-   <option value="kindness">Kindness</option>
-  </select>
-  <input id="coachQuestion" placeholder="What would you like help with?">
-  <button class="primary" onclick="askCoach()">Ask Coach ✨</button>
-  <div class="item" id="coachAnswer">Your coach is ready!</div>
-  <p class="small">This is a simple demo coach, not a live AI service or professional support.</p>
- </div>
-</section>
-
-<!-- COMMUNITY -->
+<!-- SCREEN 5 COMMUNITY -->
 <section id="community" class="page">
- <h1 class="page-title">Community Hub 🌍</h1>
- <p class="page-subtitle">A local demo board for positive ideas.</p>
+ <h1>Community ♡</h1>
+ <p class="sub">Connect, share and grow together.</p>
+ <div class="hero">
+  <h2>betterme. community</h2>
+  <p>A space for positive ideas and encouragement.</p>
+ </div>
+ <h2>Explore Groups</h2>
+ <div id="groups"></div>
  <div class="card">
-  <textarea id="postInput" placeholder="Share an encouraging thought..."></textarea>
-  <button class="primary" onclick="addPost()">Share Post</button>
-  <div id="postList"></div>
+  <h3>Share an encouraging thought</h3>
+  <textarea id="postText" placeholder="Write something positive..."></textarea>
+  <button class="primary" onclick="addPost()">Share thought</button>
+  <div id="posts"></div>
+ </div>
+ <p class="small">Prototype community: posts are stored only in this browser. This is not a live public community.</p>
+</section>
+
+<!-- SCREEN 6 COACH -->
+<section id="coach" class="page">
+ <h1>AI Coach ♡</h1>
+ <p class="sub">A little support for your growth journey.</p>
+ <div class="hero" style="text-align:center">
+  <div style="font-size:55px">✧</div>
+  <h2>Your personal growth companion</h2>
+  <p>What would you like help with today?</p>
+ </div>
+ <div id="coachMessages" class="chat">Hello! What would you like to work on today? ♡</div>
+ <div class="grid">
+  <button class="secondary" onclick="coach('Give me motivation')">Motivation</button>
+  <button class="secondary" onclick="coach('Help me manage my time')">Time management</button>
+  <button class="secondary" onclick="coach('Help me with stress')">Stress support</button>
+  <button class="secondary" onclick="coach('Suggest a study plan')">Study plan</button>
+ </div>
+ <textarea id="coachInput" placeholder="Type a message..."></textarea>
+ <button class="primary" onclick="sendCoach()">Send message →</button>
+ <p class="small">This is a demo coach with preset responses, not a live AI service.</p>
+</section>
+
+<!-- SCREEN 7 PROGRESS -->
+<section id="progress" class="page">
+ <h1>Your Progress</h1>
+ <p class="sub">Every little effort counts. ♡</p>
+ <div class="grid">
+  <div class="tile"><div class="emoji">🎯</div><h2 id="goalCount">0</h2><p>Goals</p></div>
+  <div class="tile"><div class="emoji">🌿</div><h2 id="habitCount">0</h2><p>Habits</p></div>
+  <div class="tile"><div class="emoji">📖</div><h2 id="journalCount">0</h2><p>Journal entries</p></div>
+  <div class="tile"><div class="emoji">⭐</div><h2 id="challengeCount">0</h2><p>Challenges</p></div>
  </div>
  <div class="card">
-  <h3>💜 Community Guidelines</h3>
-  <p>Be respectful and encouraging.</p>
-  <p>Don't share private information.</p>
-  <p>Don't bully or pressure others.</p>
-  <p class="small">Posts are stored only in this browser. This is not a real online community. Real community features need secure accounts and moderation.</p>
+  <h2>My Goals</h2>
+  <input id="goalInput" placeholder="Add a goal...">
+  <button class="primary" onclick="addGoal()">Add goal +</button>
+  <div id="goals"></div>
+ </div>
+ <div class="card">
+  <h2>My Habits</h2>
+  <input id="habitInput" placeholder="Add a habit...">
+  <button class="primary" onclick="addHabit()">Add habit +</button>
+  <div id="habits"></div>
+ </div>
+ <div class="card">
+  <h2>Today's habit progress</h2>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p id="progressText" class="sub">Start with one small habit.</p>
  </div>
 </section>
 
-<!-- FEEDBACK -->
-<section id="feedback" class="page">
- <h1 class="page-title">Feedback Centre 💬</h1>
- <p class="page-subtitle">Your ideas help BETTERME grow.</p>
+<!-- SCREEN 8 MORE -->
+<section id="more" class="page">
+ <h1>More</h1>
+ <p class="sub">Your space, your preferences.</p>
  <div class="card">
-  <p class="small">Please don't include your name, contact details, school or address.</p>
-  <label>1. How easy was BETTERME to use?</label>
-  <select id="feedbackEase">
-   <option value="">Choose a rating</option>
-   <option>⭐⭐⭐⭐⭐ Very easy</option>
-   <option>⭐⭐⭐⭐ Easy</option>
-   <option>⭐⭐⭐ Okay</option>
-   <option>⭐⭐ Difficult</option>
-   <option>⭐ Very difficult</option>
-  </select>
-  <label>2. Favourite feature?</label>
-  <select id="feedbackFavourite">
-   <option value="">Choose a feature</option>
-   <option>Goals</option><option>Habit Tracker</option>
-   <option>Daily Challenge</option><option>Mood & Journal</option>
-   <option>Progress</option><option>BETTERME Coach</option>
-   <option>Community Hub</option><option>Other</option>
-  </select>
-  <label>3. What should we improve?</label>
-  <textarea id="feedbackImprove" placeholder="Tell us what could be better..."></textarea>
-  <label>4. Would you use BETTERME again?</label>
-  <select id="feedbackAgain">
-   <option value="">Choose an answer</option>
-   <option>Definitely!</option><option>Maybe</option>
-   <option>Not sure</option><option>Probably not</option>
-  </select>
-  <label>5. Any other suggestions?</label>
-  <textarea id="feedbackSuggestions" placeholder="Share an idea..."></textarea>
-  <button class="primary" onclick="submitFeedback()">Submit Feedback 💜</button>
-  <p id="feedbackMessage"></p>
+  <h2>📖 My Journal</h2>
+  <input id="mood" placeholder="How are you feeling today?">
+  <textarea id="journalInput" placeholder="Write your thoughts..."></textarea>
+  <button class="primary" onclick="saveJournal()">Save entry</button>
+  <div id="journalEntries"></div>
  </div>
  <div class="card">
-  <h2>Feedback Summary</h2>
-  <div class="stat" id="feedbackCount">0</div>
-  <div id="feedbackList"></div>
-  <button class="secondary" onclick="exportFeedback()">Export Feedback</button>
-  <p class="small">Feedback stays in this browser. It is not automatically sent to the app creator.</p>
+  <h2>🔔 Reminders</h2>
+  <input id="reminderInput" placeholder="What would you like to remember?">
+  <button class="primary" onclick="addReminder()">Add reminder</button>
+  <div id="reminders"></div>
  </div>
+ <div class="card">
+  <h2>⚙ Settings</h2>
+  <button class="secondary" onclick="toggleDark()">Toggle dark mode</button>
+ </div>
+ <div class="card">
+  <h2>♡ Help Centre</h2>
+  <p class="sub">Need help using BETTERME?</p>
+  <button class="primary" onclick="alert('Welcome to BETTERME! Use the bottom navigation to explore Home, Community, Progress and More.')">Get help</button>
+ </div>
+ <div class="card">
+  <h2>💬 Feedback</h2>
+  <textarea id="feedbackInput" placeholder="Share your suggestions..."></textarea>
+  <button class="primary" onclick="submitFeedback()">Submit feedback</button>
+  <p id="feedbackMessage" class="small"></p>
+ </div>
+ <p class="small">BETTERME prototype · Your personal growth journey.</p>
 </section>
 
-<!-- REMINDERS -->
-<section id="reminders" class="page">
- <h1 class="page-title">My Reminders 🔔</h1>
- <div class="card">
-  <input id="reminderName" placeholder="What should I remember?">
-  <input id="reminderTime" type="time">
-  <button class="primary" onclick="addReminder()">Add Reminder</button>
-  <div id="reminderList"></div>
-  <p class="small">Reminders work while the page is open. They do not send background notifications.</p>
- </div>
-</section>
-
-<!-- SAFETY -->
-<section id="safety" class="page">
- <h1 class="page-title">Safety Centre 🛡️</h1>
- <div class="card">
-  <h3>Protect your privacy</h3>
-  <p>Never share passwords or verification codes.</p>
-  <p>Avoid posting your address, school or phone number.</p>
-  <p>Use a nickname rather than your full name.</p>
-  <p>Don't share private photos with strangers.</p>
-  <p>Tell a trusted adult if someone makes you uncomfortable.</p>
-  <h3>Community safety</h3>
-  <p>Be kind and respectful.</p>
-  <p>Don't pressure anyone to communicate privately.</p>
-  <p>Block or report concerning behaviour on real platforms.</p>
-  <p class="small">Real online community features require secure accounts, moderation and privacy protections before launch.</p>
- </div>
-</section>
-
-<!-- SETTINGS -->
-<section id="settings" class="page">
- <h1 class="page-title">Settings ⚙️</h1>
- <div class="card">
-  <h3>Appearance</h3>
-  <button class="primary" onclick="toggleDark()">Toggle Light / Dark Mode</button>
-  <h3>Reminders</h3>
-  <label><input type="checkbox" id="remindersEnabled" checked onchange="toggleReminders()"> Enable in-app reminders</label>
-  <h3>Data</h3>
-  <p class="small">Your prototype data is stored locally in this browser.</p>
-  <button class="secondary" onclick="exportData()">Export My Data</button>
-  <button class="secondary danger" onclick="resetData()">Reset Prototype Data</button>
- </div>
-</section>
-
-<!-- HELP -->
-<section id="help" class="page">
- <h1 class="page-title">Help Centre ❓</h1>
- <div class="card">
-  <h3>How to use BETTERME</h3>
-  <p><strong>Grow:</strong> Explore areas you want to improve.</p>
-  <p><strong>Goals:</strong> Add goals you want to work towards.</p>
-  <p><strong>Habits:</strong> Track small daily actions.</p>
-  <p><strong>Journal:</strong> Record your thoughts and mood.</p>
-  <p><strong>Progress:</strong> Review your activity.</p>
-  <p><strong>Coach:</strong> Get simple suggestions.</p>
-  <p><strong>Reminders:</strong> Create reminders while the page is open.</p>
-  <p><strong>Feedback:</strong> Share suggestions to help improve BETTERME.</p>
-  <button class="primary" onclick="startTour()">Take the App Tour 💡</button>
- </div>
- <div class="card">
-  <h3>About this version</h3>
-  <p>BETTERME is currently a browser prototype. It does not have secure online accounts, cloud storage, real private messaging, payments or a live AI service.</p>
- </div>
-</section>
-
-<!-- LAUNCH HUB -->
-<section id="launch" class="page">
- <h1 class="page-title">Launch Hub 🚀</h1>
- <div class="card">
-  <p>Prepare your prototype for testing.</p>
-  <div id="launchList"></div>
-  <h3 id="launchProgress"></h3>
-  <div class="progress"><span id="launchBar"></span></div>
- </div>
- <div class="card">
-  <h2>Our Mission 💜</h2>
-  <p>A friendly platform designed around people's real-life struggles.</p>
-  <strong>Dream it. Plan it. Become it.</strong>
- </div>
-</section>
-
-</div>
-
-<!-- MORE MENU -->
-<div id="moreMenu">
- <div class="section-heading"><h2>Explore more</h2>
-  <button class="text-btn" onclick="closeMore()">✕</button>
- </div>
- <div class="more-grid">
-  <button class="more-link" onclick="morePage('challenge')"><span>🌟</span>Challenge</button>
-  <button class="more-link" onclick="morePage('journal')"><span>📖</span>Journal</button>
-  <button class="more-link" onclick="morePage('progress')"><span>📈</span>Progress</button>
-  <button class="more-link" onclick="morePage('coach')"><span>🤖</span>AI Coach</button>
-  <button class="more-link" onclick="morePage('community')"><span>🌍</span>Community</button>
-  <button class="more-link" onclick="morePage('feedback')"><span>💬</span>Feedback</button>
-  <button class="more-link" onclick="morePage('reminders')"><span>🔔</span>Reminders</button>
-  <button class="more-link" onclick="morePage('safety')"><span>🛡️</span>Safety</button>
-  <button class="more-link" onclick="morePage('settings')"><span>⚙️</span>Settings</button>
-  <button class="more-link" onclick="morePage('help')"><span>❓</span>Help</button>
-  <button class="more-link" onclick="morePage('launch')"><span>🚀</span>Launch Hub</button>
-  <button class="more-link" onclick="startTour()"><span>💡</span>App Tour</button>
- </div>
-</div>
-
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
- <div class="nav-inner">
-  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>🏡</span>Home</button>
-  <button class="nav-btn" data-page="growth" onclick="showPage('growth')"><span>🌱</span>Grow</button>
-  <button class="nav-btn" data-page="goals" onclick="showPage('goals')"><span>🎯</span>Goals</button>
-  <button class="nav-btn" data-page="habits" onclick="showPage('habits')"><span>🔥</span>Habits</button>
-  <button class="nav-btn" data-page="more" onclick="toggleMore()"><span>☰</span>More</button>
- </div>
+<nav class="bottom">
+ <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
+ <button data-page="community" onclick="go('community')"><span>♡</span>Community</button>
+ <button data-page="progress" onclick="go('progress')"><span>▥</span>Progress</button>
+ <button data-page="more" onclick="go('more')"><span>☰</span>More</button>
 </nav>
-
-<div id="toast"></div>
-
-<div id="tour">
- <div id="tourBox">
-  <h2 id="tourTitle">Welcome to BETTERME!</h2>
-  <p id="tourText"></p>
-  <p id="tourCount"></p>
-  <button class="primary" onclick="nextTour()">Next →</button>
-  <button class="secondary" onclick="closeTour()">Skip Tour</button>
- </div>
 </div>
 
 <script>
-const defaultData={
- goals:[],habits:[],journal:[],posts:[],
- reminders:[],feedback:[],challengeDone:false,launch:{}
-};
+const pages=['home','growth','lessons','challenges','community','coach','progress','more'];
+let data={goals:[],habits:[],journals:[],posts:[],reminders:[],completed:0};
 
-function loadData(){
- try{
-  const saved=JSON.parse(localStorage.getItem("bettermeData")||"{}");
-  return {...defaultData,...saved};
- }catch(e){return {...defaultData};}
-}
-let appData=loadData();
+try{
+ const saved=JSON.parse(localStorage.getItem('bettermeV3'));
+ if(saved)data={...data,...saved};
+}catch(e){}
 
-function saveData(){
- localStorage.setItem("bettermeData",JSON.stringify(appData));
+function save(){
+ localStorage.setItem('bettermeV3',JSON.stringify(data));
+ update();
 }
 
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(id);
- if(page)page.classList.add("active");
- closeMore();
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
- const nav=document.querySelector('.nav-btn[data-page="'+id+'"]');
- if(nav)nav.classList.add("active");
- else if(!["home","growth","goals","habits"].includes(id))
-  document.querySelector('.nav-btn[data-page="more"]').classList.add("active");
- updateAll();
- window.scrollTo({top:0,behavior:"smooth"});
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.bottom button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===id);
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+ update();
 }
 
-function toggleMore(){
- document.getElementById("moreMenu").classList.toggle("open");
-}
-function closeMore(){
- document.getElementById("moreMenu").classList.remove("open");
-}
-function morePage(id){showPage(id);}
-
-function todayKey(){
- const d=new Date();
- return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-}
-
-function updateAll(){
- renderGoals();renderHabits();renderJournal();
- renderPosts();renderReminders();renderFeedback();
- updateProgress();renderLaunch();
-}
-
-function notify(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.style.display="block";
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>toast.style.display="none",3000);
-}
-
-// MOTIVATION
-const motivations=[
- "Small steps create big changes. 🌱",
- "You are allowed to learn at your own pace. 💜",
- "Consistency matters more than perfection. ✨",
- "Every day is a chance to try again. 🌷",
- "Believe in the power of your small efforts."
+const areas=[
+ ['👑','Confidence','Believe in yourself'],
+ ['💬','Communication','Speak up and connect'],
+ ['⏳','Time Management','Plan, focus, achieve'],
+ ['♡','Mental Wellbeing','Find balance and calm'],
+ ['📖','Study Skills','Learn smarter'],
+ ['✧','Life Skills','Be ready for anything']
 ];
-function newMotivation(){
- document.getElementById("motivation").textContent=
- motivations[Math.floor(Math.random()*motivations.length)];
+
+function renderGrowth(){
+ document.getElementById('growthList').innerHTML=areas.map(a=>
+ `<div class="list-item" onclick="go('lessons')">
+ <div><div style="font-size:23px">${a[0]}</div><b>${a[1]}</b><div class="small">${a[2]}</div></div>
+ <span>›</span></div>`).join('');
 }
 
-// GOALS
+const groupNames=[
+ ['🌸','Mindful Moments','Share positive ideas'],
+ ['📚','Study Circle','Learning and study tips'],
+ ['🌿','Personal Growth','Encourage each other']
+];
+
+function renderGroups(){
+ document.getElementById('groups').innerHTML=groupNames.map(g=>
+ `<div class="list-item"><span>${g[0]}　<b>${g[1]}</b><br><small>${g[2]}</small></span><span class="pill">Explore</span></div>`).join('');
+}
+
 function addGoal(){
- const input=document.getElementById("goalInput");
- const value=input.value.trim();
- if(!value){notify("Write a goal first!");return;}
- appData.goals.push({name:value,done:false});
- input.value="";saveData();updateAll();notify("Goal added! 🎯");
-}
-function renderGoals(){
- const list=document.getElementById("goalList");
- if(!list)return;
- list.innerHTML="";
- appData.goals.forEach((goal,i)=>{
-  const item=document.createElement("div");item.className="item";
-  const label=document.createElement("span");
-  label.textContent=(goal.done?"✅ ":"🎯 ")+goal.name;
-  const actions=document.createElement("div");
-  const complete=document.createElement("button");
-  complete.className="primary";
-  complete.textContent=goal.done?"Undo":"Done";
-  complete.onclick=()=>{goal.done=!goal.done;saveData();updateAll();};
-  const remove=document.createElement("button");
-  remove.className="secondary";remove.textContent="Delete";
-  remove.onclick=()=>{appData.goals.splice(i,1);saveData();updateAll();};
-  actions.append(complete,remove);item.append(label,actions);list.append(item);
- });
+ let v=document.getElementById('goalInput').value.trim();
+ if(!v)return;
+ data.goals.push({name:v,done:false});
+ document.getElementById('goalInput').value='';
+ save();
 }
 
-// HABITS
 function addHabit(){
- const input=document.getElementById("habitInput");
- const value=input.value.trim();
- if(!value){notify("Enter a habit first!");return;}
- appData.habits.push({name:value,dates:[]});
- input.value="";saveData();updateAll();notify("Habit added! 🔥");
-}
-function renderHabits(){
- const list=document.getElementById("habitList");
- if(!list)return;
- list.innerHTML="";
- appData.habits.forEach((habit,i)=>{
-  const item=document.createElement("div");item.className="item";
-  const done=habit.dates.includes(todayKey());
-  const label=document.createElement("span");
-  label.textContent=(done?"✅ ":"🔥 ")+habit.name;
-  const actions=document.createElement("div");
-  const tick=document.createElement("button");
-  tick.className="primary";tick.textContent=done?"Undo":"Complete";
-  tick.onclick=()=>{
-   if(done)habit.dates=habit.dates.filter(d=>d!==todayKey());
-   else habit.dates.push(todayKey());
-   saveData();updateAll();
-  };
-  const remove=document.createElement("button");
-  remove.className="secondary";remove.textContent="Delete";
-  remove.onclick=()=>{appData.habits.splice(i,1);saveData();updateAll();};
-  actions.append(tick,remove);item.append(label,actions);list.append(item);
- });
+ let v=document.getElementById('habitInput').value.trim();
+ if(!v)return;
+ data.habits.push({name:v,done:false});
+ document.getElementById('habitInput').value='';
+ save();
 }
 
-// JOURNAL
-function saveJournal(){
- const mood=document.getElementById("mood").value;
- const text=document.getElementById("journalInput").value.trim();
- if(!text){notify("Write something first!");return;}
- appData.journal.unshift({mood,text,date:new Date().toLocaleDateString()});
- document.getElementById("journalInput").value="";
- saveData();updateAll();notify("Journal entry saved! 📖");
-}
-function renderJournal(){
- const list=document.getElementById("journalList");
- if(!list)return;
- list.innerHTML="";
- appData.journal.forEach((entry,i)=>{
-  const item=document.createElement("div");item.className="item";
-  const content=document.createElement("div");
-  const title=document.createElement("strong");
-  title.textContent=entry.mood+" — "+entry.date;
-  const body=document.createElement("p");body.textContent=entry.text;
-  const remove=document.createElement("button");
-  remove.className="secondary";remove.textContent="Delete";
-  remove.onclick=()=>{appData.journal.splice(i,1);saveData();updateAll();};
-  content.append(title,body);item.append(content,remove);list.append(item);
- });
+function renderList(id,items,type){
+ document.getElementById(id).innerHTML=items.map((item,i)=>
+ `<div class="list-item"><span>${item.done?'✓ ':''}${escapeHTML(item.name)}</span>
+ <button onclick="${type}(${i})">${item.done?'Undo':'Done'}</button></div>`).join('');
 }
 
-// DAILY CHALLENGE
-const challenges=[
- "Write down one thing you are grateful for.",
- "Learn one new thing today.",
- "Organise one small part of your workspace.",
- "Give someone a genuine compliment.",
- "Spend a few minutes reading.",
- "Write down one goal for this week.",
- "Take a relaxing break away from screens."
-];
-function nextChallenge(){
- const challenge=challenges[Math.floor(Math.random()*challenges.length)];
- document.getElementById("dailyChallenge").textContent=challenge;
- document.getElementById("homeChallenge").textContent=challenge;
- appData.challengeDone=false;saveData();
- document.getElementById("challengeMessage").textContent="";
- document.getElementById("challengeStatus").textContent="";
-}
-function completeDaily(){
- appData.challengeDone=true;saveData();
- document.getElementById("challengeMessage").textContent="Amazing! You completed your challenge! 💜";
- document.getElementById("challengeStatus").textContent="Challenge completed! 🌟";
- notify("Well done! 🌟");
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-// PROGRESS
-function updateProgress(){
- const todayDone=appData.habits.filter(h=>h.dates.includes(todayKey())).length;
- const total=appData.habits.length;
- const percent=total?Math.round(todayDone/total*100):0;
- document.getElementById("homeGoals").textContent=appData.goals.length;
- document.getElementById("homeHabits").textContent=total;
- document.getElementById("homeJournal").textContent=appData.journal.length;
- document.getElementById("homeFeedback").textContent=appData.feedback.length;
- document.getElementById("progressGoals").textContent=appData.goals.length;
- document.getElementById("progressHabits").textContent=total;
- document.getElementById("progressDone").textContent=todayDone;
- document.getElementById("progressJournal").textContent=appData.journal.length;
- document.getElementById("progressBar").style.width=percent+"%";
- document.getElementById("progressText").textContent=percent+"% of today's habits completed.";
-}
+function toggleGoal(i){data.goals[i].done=!data.goals[i].done;save()}
+function toggleHabit(i){data.habits[i].done=!data.habits[i].done;save()}
 
-// COACH
-function askCoach(){
- const topic=document.getElementById("coachTopic").value;
- const question=document.getElementById("coachQuestion").value.trim().toLowerCase();
- const answers={
-  confidence:"Try one small thing that feels new. Confidence grows with practice, not perfection. 💜",
-  time:"Write down your three most important tasks. Give yourself breaks between them. ⏰",
-  goals:"Break your goal into smaller steps. Start with the easiest useful step. 🎯",
-  motivation:"You don't need to do everything today. Just begin with one small action. 🌱",
-  stress:"Pause and take a comfortable break. Focus on one manageable next step. Talk to someone you trust if things feel overwhelming. 💜",
-  kindness:"Try listening carefully, including others and showing appreciation. Small acts of kindness matter. 🌷"
- };
- let answer=answers[topic];
- if(question.includes("hello")||question.includes("hi"))
-  answer="Hello! 💜 What is one small thing you would like to work on today?";
- else if(question.includes("thank"))
-  answer="You're welcome! Keep celebrating your efforts. ✨";
- document.getElementById("coachAnswer").textContent=answer;
-}
-
-// COMMUNITY DEMO
 function addPost(){
- const input=document.getElementById("postInput");
- const value=input.value.trim();
- if(!value){notify("Write a post first!");return;}
- appData.posts.unshift({text:value,likes:0});
- input.value="";saveData();renderPosts();notify("Local demo post added!");
+ let v=document.getElementById('postText').value.trim();
+ if(!v)return;
+ data.posts.unshift(v);
+ document.getElementById('postText').value='';
+ save();
 }
+
 function renderPosts(){
- const list=document.getElementById("postList");
- if(!list)return;
- list.innerHTML="";
- appData.posts.forEach((post,i)=>{
-  const item=document.createElement("div");item.className="item";
-  const text=document.createElement("span");text.textContent=post.text;
-  const actions=document.createElement("div");
-  const like=document.createElement("button");
-  like.className="secondary";like.textContent="💜 "+post.likes;
-  like.onclick=()=>{post.likes++;saveData();renderPosts();};
-  const remove=document.createElement("button");
-  remove.className="secondary";remove.textContent="Delete";
-  remove.onclick=()=>{appData.posts.splice(i,1);saveData();renderPosts();};
-  actions.append(like,remove);item.append(text,actions);list.append(item);
- });
+ document.getElementById('posts').innerHTML=data.posts.map(p=>
+ `<div class="chat">${escapeHTML(p)}</div>`).join('');
 }
 
-// FEEDBACK
-function submitFeedback(){
- const ease=document.getElementById("feedbackEase").value;
- const favourite=document.getElementById("feedbackFavourite").value;
- const improve=document.getElementById("feedbackImprove").value.trim();
- const again=document.getElementById("feedbackAgain").value;
- const suggestions=document.getElementById("feedbackSuggestions").value.trim();
- if(!ease||!favourite||!again){notify("Please answer the rating, favourite and reuse questions.");return;}
- if(!improve&&!suggestions){notify("Please add a suggestion or improvement.");return;}
- appData.feedback.unshift({ease,favourite,improve,again,suggestions,date:new Date().toLocaleDateString()});
- saveData();
- ["feedbackEase","feedbackFavourite","feedbackImprove","feedbackAgain","feedbackSuggestions"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("feedbackMessage").textContent="Thank you for helping BETTERME grow! 💜";
- renderFeedback();notify("Feedback saved! 💜");
-}
-function renderFeedback(){
- const list=document.getElementById("feedbackList");
- const count=document.getElementById("feedbackCount");
- if(!list||!count)return;
- list.innerHTML="";count.textContent=appData.feedback.length;
- if(!appData.feedback.length){list.textContent="No feedback yet. Be the first to share your thoughts!";return;}
- appData.feedback.forEach((entry,i)=>{
-  const card=document.createElement("div");card.className="feedback-entry";
-  const fields=[
-   "Feedback #"+(appData.feedback.length-i),
-   "Date: "+entry.date,
-   "Ease of use: "+entry.ease,
-   "Favourite feature: "+entry.favourite,
-   "Improvements: "+(entry.improve||"Not provided"),
-   "Would use again: "+entry.again,
-   "Suggestions: "+(entry.suggestions||"Not provided")
-  ];
-  fields.forEach((value,j)=>{
-   const p=document.createElement(j===0?"h3":"p");p.textContent=value;card.append(p);
-  });
-  const remove=document.createElement("button");
-  remove.className="secondary";remove.textContent="Delete Feedback";
-  remove.onclick=()=>{
-   if(confirm("Delete this feedback entry?")){
-    appData.feedback.splice(i,1);saveData();renderFeedback();updateProgress();
-   }
-  };
-  card.append(remove);list.append(card);
- });
-}
-function exportFeedback(){
- if(!appData.feedback.length){notify("There is no feedback to export.");return;}
- downloadJSON(appData.feedback,"betterme-feedback.json");
+function completeChallenge(){
+ data.completed++;
+ document.getElementById('challengeMessage').textContent='Lovely work! Celebrate your effort. ♡';
+ save();
 }
 
-// REMINDERS
+const challenges=[
+ 'Try something outside your comfort zone.',
+ 'Write down one thing you appreciate.',
+ 'Learn something new today.',
+ 'Make time for a relaxing break.',
+ 'Give someone a thoughtful compliment.'
+];
+
+function newChallenge(){
+ let c=challenges[Math.floor(Math.random()*challenges.length)];
+ document.getElementById('challengeText').textContent=c;
+ document.getElementById('homeChallenge').textContent=c;
+ document.getElementById('challengeMessage').textContent='';
+}
+
+function coach(msg){
+ const answers={
+ 'Give me motivation':'You do not need to do everything at once. Start with one small step. ♡',
+ 'Help me manage my time':'Choose your priorities, break tasks into smaller steps and leave room for breaks.',
+ 'Help me with stress':'Pause for a moment. Take a comfortable break and consider talking with someone you trust.',
+ 'Suggest a study plan':'Try a short study session, a break, and then a quick review of what you learned.'
+ };
+ document.getElementById('coachMessages').textContent=msg+' — '+answers[msg];
+}
+
+function sendCoach(){
+ let v=document.getElementById('coachInput').value.trim();
+ if(!v)return;
+ document.getElementById('coachMessages').textContent=
+ 'You said: '+v+'. Try breaking this into one manageable next step. ♡';
+ document.getElementById('coachInput').value='';
+}
+
+function lesson(text){
+ let el=document.getElementById('lessonText');
+ el.style.display='block';
+ el.textContent=text;
+}
+
+function saveJournal(){
+ let v=document.getElementById('journalInput').value.trim();
+ if(!v)return;
+ data.journals.unshift({
+ mood:document.getElementById('mood').value,
+ text:v
+ });
+ document.getElementById('journalInput').value='';
+ save();
+}
+
 function addReminder(){
- const name=document.getElementById("reminderName").value.trim();
- const time=document.getElementById("reminderTime").value;
- if(!name||!time){notify("Enter a reminder and time.");return;}
- appData.reminders.push({name,time,lastFired:""});
- document.getElementById("reminderName").value="";
- document.getElementById("reminderTime").value="";
- saveData();renderReminders();notify("Reminder added! 🔔");
+ let v=document.getElementById('reminderInput').value.trim();
+ if(!v)return;
+ data.reminders.push(v);
+ document.getElementById('reminderInput').value='';
+ save();
 }
-function renderReminders(){
- const list=document.getElementById("reminderList");
- if(!list)return;
- list.innerHTML="";
- appData.reminders.forEach((r,i)=>{
-  const item=document.createElement("div");item.className="item";
-  const label=document.createElement("span");
-  label.textContent="🔔 "+r.name+" — "+r.time;
-  const remove=document.createElement("button");
-  remove.className="secondary";remove.textContent="Delete";
-  remove.onclick=()=>{appData.reminders.splice(i,1);saveData();renderReminders();};
-  item.append(label,remove);list.append(item);
- });
-}
-let remindersOn=true;
-function toggleReminders(){
- remindersOn=document.getElementById("remindersEnabled").checked;
-}
-function checkReminders(){
- if(!remindersOn)return;
- const now=new Date();
- const time=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
- const today=todayKey();
- appData.reminders.forEach(r=>{
-  if(r.time===time&&r.lastFired!==today){
-   r.lastFired=today;saveData();notify("🔔 Reminder: "+r.name);
-  }
- });
-}
-setInterval(checkReminders,15000);
 
-// SETTINGS
+function submitFeedback(){
+ let v=document.getElementById('feedbackInput').value.trim();
+ if(!v)return;
+ document.getElementById('feedbackMessage').textContent='Thank you for your feedback! ♡';
+ document.getElementById('feedbackInput').value='';
+}
+
 function toggleDark(){
- document.body.classList.toggle("dark");
- localStorage.setItem("bettermeDark",document.body.classList.contains("dark"));
-}
-if(localStorage.getItem("bettermeDark")==="true")document.body.classList.add("dark");
-
-function downloadJSON(data,name){
- const file=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(file);
- const a=document.createElement("a");a.href=url;a.download=name;
- a.click();URL.revokeObjectURL(url);
-}
-function exportData(){
- downloadJSON(appData,"betterme-data.json");
- notify("Your data export was prepared.");
-}
-function resetData(){
- if(confirm("Are you sure you want to reset your BETTERME prototype data?")){
-  appData={...defaultData,goals:[],habits:[],journal:[],posts:[],reminders:[],feedback:[],launch:{}};
-  saveData();updateAll();notify("Prototype data reset.");
- }
+ document.body.classList.toggle('dark');
 }
 
-// LAUNCH CHECKLIST
-const launchTasks=[
- "Test every navigation button",
- "Test goal creation and completion",
- "Test habit tracking",
- "Test journal entries",
- "Test daily challenges",
- "Test reminders while the page is open",
- "Test the Coach demo",
- "Check mobile layout",
- "Review safety and privacy",
- "Get feedback from trusted testers",
- "Review feedback and choose improvements",
- "Plan secure backend development before online launch"
-];
-function renderLaunch(){
- const list=document.getElementById("launchList");
- if(!list)return;
- list.innerHTML="";
- let completed=0;
- launchTasks.forEach((task,i)=>{
-  const label=document.createElement("label");label.className="check";
-  const input=document.createElement("input");
-  input.type="checkbox";input.checked=!!appData.launch[i];
-  if(input.checked)completed++;
-  input.onchange=()=>{appData.launch[i]=input.checked;saveData();renderLaunch();};
-  label.append(input,document.createTextNode(" "+task));list.append(label);
- });
- const percent=Math.round(completed/launchTasks.length*100);
- document.getElementById("launchProgress").textContent=completed+" / "+launchTasks.length+" completed";
- document.getElementById("launchBar").style.width=percent+"%";
+function update(){
+ renderList('goals',data.goals,'toggleGoal');
+ renderList('habits',data.habits,'toggleHabit');
+ renderPosts();
+ document.getElementById('goalCount').textContent=data.goals.length;
+ document.getElementById('habitCount').textContent=data.habits.length;
+ document.getElementById('journalCount').textContent=data.journals.length;
+ document.getElementById('challengeCount').textContent=data.completed;
+ document.getElementById('progressBar').style.width=
+ (data.habits.length?data.habits.filter(h=>h.done).length/data.habits.length*100:0)+'%';
+ document.getElementById('progressText').textContent=
+ data.habits.filter(h=>h.done).length+' of '+data.habits.length+' habits completed';
+ document.getElementById('journalEntries').innerHTML=data.journals.map(j=>
+ `<div class="chat"><b>${escapeHTML(j.mood||'Journal')}</b><p>${escapeHTML(j.text)}</p></div>`).join('');
+ document.getElementById('reminders').innerHTML=data.reminders.map(r=>
+ `<div class="list-item">${escapeHTML(r)}</div>`).join('');
+ document.getElementById('pastChallenges').textContent=
+ data.completed+' challenges completed. Keep celebrating your progress!';
 }
 
-// APP TOUR
-const tourSteps=[
- ["Welcome to BETTERME! 💜","This is your personal growth space. Let's explore!","home"],
- ["Start Growing 🌱","Explore different areas of personal development.","growth"],
- ["Set Your Goals 🎯","Create goals and mark them complete as you progress.","goals"],
- ["Build Habits 🔥","Track small daily actions and celebrate consistency.","habits"],
- ["Write in Your Journal 📖","Record your thoughts and feelings.","journal"],
- ["Meet Your Coach 🤖","Get simple suggestions for your next step.","coach"],
- ["Share Feedback 💬","Help us improve BETTERME by sharing your ideas.","feedback"],
- ["Stay Safe 🛡️","Learn how to protect your privacy and stay safe online.","safety"],
- ["You're Ready! 🚀","Explore BETTERME and start with one small step.","home"]
-];
-let tourIndex=0;
-function startTour(){
- closeMore();tourIndex=0;
- document.getElementById("tour").style.display="flex";
- showTourStep();
-}
-function showTourStep(){
- const step=tourSteps[tourIndex];
- document.getElementById("tourTitle").textContent=step[0];
- document.getElementById("tourText").textContent=step[1];
- document.getElementById("tourCount").textContent="Step "+(tourIndex+1)+" of "+tourSteps.length;
- showPage(step[2]);
-}
-function nextTour(){
- tourIndex++;
- if(tourIndex>=tourSteps.length){closeTour();return;}
- showTourStep();
-}
-function closeTour(){
- document.getElementById("tour").style.display="none";
- showPage("home");
-}
-
-// INITIALISE
-updateAll();
-document.getElementById("dailyChallenge").textContent=challenges[0];
-document.getElementById("homeChallenge").textContent=challenges[0];
-if(appData.challengeDone){
- document.getElementById("challengeStatus").textContent="Challenge completed! 🌟";
- document.getElementById("challengeMessage").textContent="Amazing! You completed your challenge! 💜";
-}
+renderGrowth();
+renderGroups();
+update();
 </script>
 </body>
 </html>
-
-
