@@ -8,5 +8,13 @@
   "display": "standalone",
   "background_color": "#F5F0FF",
   "theme_color": "#8155B5",
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/Better-ME/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
